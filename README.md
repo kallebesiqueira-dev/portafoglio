@@ -108,6 +108,22 @@ vercel --prod
 - Images ship as `.webp` with `.jpg` fallbacks; the hero cloud uses a smaller `srcset` on phones.
 - Motion honors `prefers-reduced-motion` and can be disabled with `?reveal` for debugging.
 
+## 🧩 Architecture & UML
+
+> Diagrams written in [Mermaid](https://mermaid.js.org), derived from the code (schema and dependencies) and rendered natively by GitHub.
+
+### Architecture
+
+```mermaid
+flowchart LR
+    V([Visitor]) --> H[index.html<br/>semantic sections]
+    H --> CSS[style.css<br/>design tokens · responsive]
+    H --> JS[js/<br/>i18n · animations · project cards]
+    JS --> IMG[img/ optimized assets]
+    H -->|static hosting| CDN[Custom domain<br/>kallebegallo.ctrlagency.dev]
+```
+
+
 ## License
 
 Released under the [MIT License](LICENSE).
